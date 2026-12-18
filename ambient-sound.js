@@ -150,18 +150,35 @@
     toggleBtn.setAttribute('title', label);
   }
 
+  var startInFlight = false;
+
+  function markRunning() {
+    isPlaying = true;
+    fadeTo(0.14, 2.2);
+    updateButton();
+  }
+
   function startAmbience() {
-    if (userDisabled) return;
+    if (userDisabled || isPlaying || startInFlight) return;
     if (!audioCtx) {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       audioCtx = new Ctx();
       buildGraph(audioCtx);
     }
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    isPlaying = true;
-    fadeTo(0.14, 2.2);
-    updateButton();
+
+    if (audioCtx.state === 'running') {
+      markRunning();
+      return;
+    }
+
+    startInFlight = true;
+    audioCtx.resume().then(function () {
+      startInFlight = false;
+      if (audioCtx.state === 'running' && !userDisabled) markRunning();
+    }).catch(function () {
+      startInFlight = false;
+    });
   }
 
   function stopAmbience() {
@@ -199,8 +216,12 @@
       });
     }
 
-    ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
-      document.addEventListener(evt, handleFirstGesture, { once: true, passive: true });
+    // click & touchend are true "activation triggering" events on every major
+    // browser (unlike pointerdown/touchstart, which some skip on touch), and the
+    // listeners stay attached — not {once:true} — so a blocked first attempt
+    // (resume() still pending) gets retried on the visitor's next gesture.
+    ['click', 'touchend', 'keydown'].forEach(function (evt) {
+      document.addEventListener(evt, handleFirstGesture, { passive: true });
     });
   });
 })();

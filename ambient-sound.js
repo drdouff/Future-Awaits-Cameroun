@@ -150,16 +150,15 @@
     toggleBtn.setAttribute('title', label);
   }
 
-  var startInFlight = false;
-
   function markRunning() {
+    if (isPlaying) return;
     isPlaying = true;
     fadeTo(0.14, 2.2);
     updateButton();
   }
 
   function startAmbience() {
-    if (userDisabled || isPlaying || startInFlight) return;
+    if (userDisabled || isPlaying) return;
     if (!audioCtx) {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
@@ -172,13 +171,14 @@
       return;
     }
 
-    startInFlight = true;
+    // resume() is safe to call again on every later gesture: if an earlier
+    // call never settles (blocked autoplay, a gesture the browser didn't
+    // grant activation for, …), nothing here should keep the next real
+    // click/tap from trying again — markRunning() above makes the eventual
+    // settling of any of these calls a no-op once we're already playing.
     audioCtx.resume().then(function () {
-      startInFlight = false;
       if (audioCtx.state === 'running' && !userDisabled) markRunning();
-    }).catch(function () {
-      startInFlight = false;
-    });
+    }).catch(function () { /* a later gesture will retry */ });
   }
 
   function stopAmbience() {

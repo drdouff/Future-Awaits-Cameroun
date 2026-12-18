@@ -194,6 +194,26 @@ button{ font-family:inherit; cursor:pointer; }
 .lang-switch-footer .lang-btn{ color:rgba(255,255,255,0.6); }
 .lang-switch-footer .lang-btn:hover{ color:var(--white); }
 
+.sound-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  flex-shrink:0;
+  border:1px solid rgba(200,155,60,0.3);
+  border-radius:50%;
+  background:none;
+  color:var(--sand-2);
+  transition:color 0.2s ease, border-color 0.2s ease;
+}
+.sound-toggle:hover{ color:var(--white); border-color:var(--gold); }
+.sound-toggle svg{ width:17px; height:17px; }
+.sound-toggle .icon-off{ display:none; }
+.sound-toggle.is-muted{ color:rgba(231,225,210,0.45); }
+.sound-toggle.is-muted .icon-on{ display:none; }
+.sound-toggle.is-muted .icon-off{ display:block; }
+
 .nav-toggle{
   display:none;
   flex-direction:column;

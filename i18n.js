@@ -34,6 +34,16 @@ window.FAC_I18N = {
     "en": "Open menu",
     "it": "Apri il menu"
   },
+  "sound.off": {
+    "fr": "Activer le son d'ambiance",
+    "en": "Turn on ambient sound",
+    "it": "Attiva il suono d'ambiente"
+  },
+  "sound.on": {
+    "fr": "Couper le son d'ambiance",
+    "en": "Turn off ambient sound",
+    "it": "Disattiva il suono d'ambiente"
+  },
   "hero.eyebrow": {
     "fr": "Crédits carbone · Cameroun · Bassin du Congo",
     "en": "Carbon credits · Cameroon · Congo Basin",
